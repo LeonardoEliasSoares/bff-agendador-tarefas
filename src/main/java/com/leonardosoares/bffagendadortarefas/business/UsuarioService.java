@@ -50,5 +50,4 @@ public class UsuarioService {
         return usuarioClient.adicionarTelefone(telefoneDTO, token);
     }
 
-
 }
