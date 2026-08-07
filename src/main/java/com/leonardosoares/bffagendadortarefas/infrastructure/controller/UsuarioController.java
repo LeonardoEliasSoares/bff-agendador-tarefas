@@ -2,9 +2,13 @@ package com.leonardosoares.bffagendadortarefas.infrastructure.controller;
 
 
 import com.leonardosoares.bffagendadortarefas.business.UsuarioService;
-import com.leonardosoares.bffagendadortarefas.business.dto.EnderecoDTO;
-import com.leonardosoares.bffagendadortarefas.business.dto.TelefoneDTO;
-import com.leonardosoares.bffagendadortarefas.business.dto.UsuarioDTO;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.EnderecoDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.LoginDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.TelefoneDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.UsuarioDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.EnderecoDTOResponse;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.TelefoneDTOResponse;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.UsuarioDTOResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -28,7 +32,7 @@ public class UsuarioController {
             @ApiResponse(responseCode = "400", description = "Usuário já cadastrado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<UsuarioDTO> salvaUsuario(@RequestBody UsuarioDTO usuarioDTO) {
+    public ResponseEntity<UsuarioDTOResponse> salvaUsuario(@RequestBody UsuarioDTORequest usuarioDTO) {
         return ResponseEntity.ok(usuarioService.salvaUsuario(usuarioDTO));
     }
 
@@ -39,7 +43,7 @@ public class UsuarioController {
             @ApiResponse(responseCode = "401", description = "Credenciais inválidas"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public String login(@RequestBody UsuarioDTO usuarioDTO) {
+    public String login(@RequestBody LoginDTORequest usuarioDTO) {
         return usuarioService.loginUsuario(usuarioDTO);
     }
 
@@ -50,8 +54,8 @@ public class UsuarioController {
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<UsuarioDTO> buscaUsuarioPorEmail(@RequestParam("email") String email,
-                                                           @RequestHeader("Authorization") String token) {
+    public ResponseEntity<UsuarioDTOResponse> buscaUsuarioPorEmail(@RequestParam("email") String email,
+                                                                   @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(usuarioService.buscarUsuarioPorEmail(email, token));
     }
 
@@ -76,8 +80,8 @@ public class UsuarioController {
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<UsuarioDTO> atualizarDadosUsuario(@RequestBody UsuarioDTO usuarioDTO,
-                                                            @RequestHeader("Authorization") String token) {
+    public ResponseEntity<UsuarioDTOResponse> atualizarDadosUsuario(@RequestBody UsuarioDTORequest usuarioDTO,
+                                                                    @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(usuarioService.atualizarDadosUsuario(usuarioDTO, token));
     }
 
@@ -88,9 +92,9 @@ public class UsuarioController {
             @ApiResponse(responseCode = "404", description = "Endereço não encontrado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<EnderecoDTO> atualizarDadosEndereco(@RequestBody EnderecoDTO enderecoDTO,
-                                                              @RequestParam("id") Long idEndereco,
-                                                              @RequestHeader("Authorization") String token) {
+    public ResponseEntity<EnderecoDTOResponse> atualizarDadosEndereco(@RequestBody EnderecoDTORequest enderecoDTO,
+                                                                      @RequestParam("id") Long idEndereco,
+                                                                      @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(usuarioService.atualizaDadosEndereco(idEndereco, enderecoDTO, token));
     }
 
@@ -101,9 +105,9 @@ public class UsuarioController {
             @ApiResponse(responseCode = "404", description = "Telefone não encontrado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<TelefoneDTO> atualizarDadosTelefone(@RequestBody TelefoneDTO telefoneDTO,
-                                                              @RequestParam("id") Long idTelefone,
-                                                              @RequestHeader("Authorization") String token) {
+    public ResponseEntity<TelefoneDTOResponse> atualizarDadosTelefone(@RequestBody TelefoneDTORequest telefoneDTO,
+                                                                      @RequestParam("id") Long idTelefone,
+                                                                      @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(usuarioService.atualizaDadosTelefone(idTelefone, telefoneDTO, token));
     }
 
@@ -114,8 +118,8 @@ public class UsuarioController {
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<EnderecoDTO> adicionarEndereco(@RequestBody EnderecoDTO enderecoDTO,
-                                                         @RequestHeader("Authorization") String token) {
+    public ResponseEntity<EnderecoDTOResponse> adicionarEndereco(@RequestBody EnderecoDTORequest enderecoDTO,
+                                                                 @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(usuarioService.adicionaEndereco(token, enderecoDTO));
     }
 
@@ -126,8 +130,8 @@ public class UsuarioController {
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<TelefoneDTO> adicionarTelefone(@RequestBody TelefoneDTO telefoneDTO,
-                                                         @RequestHeader("Authorization") String token) {
+    public ResponseEntity<TelefoneDTOResponse> adicionarTelefone(@RequestBody TelefoneDTORequest telefoneDTO,
+                                                                 @RequestHeader("Authorization") String token) {
         return ResponseEntity.ok(usuarioService.adicionaTelefone(token, telefoneDTO));
     }
 

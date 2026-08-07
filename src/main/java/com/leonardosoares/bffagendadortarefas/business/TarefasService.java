@@ -1,6 +1,7 @@
 package com.leonardosoares.bffagendadortarefas.business;
 
-import com.leonardosoares.bffagendadortarefas.business.dto.TarefasDTO;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.TarefasDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.TarefasDTOResponse;
 import com.leonardosoares.bffagendadortarefas.infrastructure.client.TarefasClient;
 import com.leonardosoares.bffagendadortarefas.infrastructure.enums.StatusNotificacaoEnum;
 import lombok.RequiredArgsConstructor;
@@ -15,21 +16,21 @@ public class TarefasService {
 
     private final TarefasClient tarefasClient;
 
-    public TarefasDTO gravarTarefa(String token, TarefasDTO dto) {
+    public TarefasDTOResponse gravarTarefa(String token, TarefasDTORequest dto) {
         return tarefasClient.gravarTarefas(dto, token);
     }
 
-    public List<TarefasDTO> buscarTarefasPorEmail(String token) {
+    public List<TarefasDTOResponse> buscarTarefasPorEmail(String token) {
         return tarefasClient.buscarTarefasPorEmail(token);
     }
 
-    public List<TarefasDTO> buscarTarefasPorPeriodo(LocalDateTime dataInicio,
-                                                    LocalDateTime dataFim,
-                                                    String token) {
+    public List<TarefasDTOResponse> buscarTarefasPorPeriodo(LocalDateTime dataInicio,
+                                                            LocalDateTime dataFim,
+                                                            String token) {
         return tarefasClient.buscarTarefasPorPeriodo(dataInicio, dataFim, token);
     }
 
-    public TarefasDTO updateTarefa(String id, TarefasDTO dto, String token) {
+    public TarefasDTOResponse updateTarefa(String id, TarefasDTORequest dto, String token) {
         return tarefasClient.updateTarefa(id, dto, token);
     }
 
@@ -37,7 +38,7 @@ public class TarefasService {
         tarefasClient.deletarTarefa(id,token);
     }
 
-    public TarefasDTO alteraStatus(String id, StatusNotificacaoEnum statusNotificacaoEnum, String token) {
+    public TarefasDTOResponse alteraStatus(String id, StatusNotificacaoEnum statusNotificacaoEnum, String token) {
        return tarefasClient.alteraStatus(id, statusNotificacaoEnum, token);
     }
 

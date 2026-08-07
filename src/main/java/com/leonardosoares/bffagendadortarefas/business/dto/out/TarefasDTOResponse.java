@@ -1,4 +1,4 @@
-package com.leonardosoares.bffagendadortarefas.business.dto;
+package com.leonardosoares.bffagendadortarefas.business.dto.out;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.leonardosoares.bffagendadortarefas.infrastructure.enums.StatusNotificacaoEnum;
@@ -11,8 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class TarefasDTO {
-    private String id;
+public class TarefasDTOResponse {
     private String nomeTarefa;
     private String descricao;
     @JsonFormat(pattern = "yyyy/MM/dd HH:mm:ss", shape = JsonFormat.Shape.STRING)

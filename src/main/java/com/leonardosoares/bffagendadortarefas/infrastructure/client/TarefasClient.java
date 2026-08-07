@@ -1,7 +1,8 @@
 package com.leonardosoares.bffagendadortarefas.infrastructure.client;
 
 
-import com.leonardosoares.bffagendadortarefas.business.dto.TarefasDTO;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.TarefasDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.TarefasDTOResponse;
 import com.leonardosoares.bffagendadortarefas.infrastructure.enums.StatusNotificacaoEnum;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -14,31 +15,31 @@ import java.util.List;
 public interface TarefasClient {
 
     @PostMapping
-    TarefasDTO gravarTarefas(@RequestBody TarefasDTO dto,
-                             @RequestHeader("Authorization") String token);
+    TarefasDTOResponse gravarTarefas(@RequestBody TarefasDTORequest dto,
+                                     @RequestHeader("Authorization") String token);
 
     @GetMapping("/eventos")
-    List<TarefasDTO> buscarTarefasPorEmail(@RequestHeader("Authorization") String token);
+    List<TarefasDTOResponse> buscarTarefasPorEmail(@RequestHeader("Authorization") String token);
 
     @GetMapping
-    List<TarefasDTO> buscarTarefasPorPeriodo(
+    List<TarefasDTOResponse> buscarTarefasPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicio,
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFim,
             @RequestHeader("Authorization") String token);
 
     @PutMapping
-    TarefasDTO updateTarefa(@RequestParam("id") String id,
-                            @RequestBody TarefasDTO dto,
-                            @RequestHeader("Authorization") String token);
+    TarefasDTOResponse updateTarefa(@RequestParam("id") String id,
+                                    @RequestBody TarefasDTORequest dto,
+                                    @RequestHeader("Authorization") String token);
 
     @DeleteMapping
     void deletarTarefa(@RequestParam("id") String id,
                        @RequestHeader("Authorization") String token);
 
     @PatchMapping
-    TarefasDTO alteraStatus(@RequestParam("id") String id,
-                            @RequestParam("status") StatusNotificacaoEnum statusNotificacaoEnum,
-                            @RequestHeader("Authorization") String token);
+    TarefasDTOResponse alteraStatus(@RequestParam("id") String id,
+                                    @RequestParam("status") StatusNotificacaoEnum statusNotificacaoEnum,
+                                    @RequestHeader("Authorization") String token);
 
 
 }
