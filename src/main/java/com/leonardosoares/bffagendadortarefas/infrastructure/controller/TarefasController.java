@@ -1,11 +1,14 @@
 package com.leonardosoares.bffagendadortarefas.infrastructure.controller;
 
 import com.leonardosoares.bffagendadortarefas.business.TarefasService;
-import com.leonardosoares.bffagendadortarefas.business.dto.TarefasDTO;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.TarefasDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.TarefasDTOResponse;
 import com.leonardosoares.bffagendadortarefas.infrastructure.enums.StatusNotificacaoEnum;
+import com.leonardosoares.bffagendadortarefas.infrastructure.security.SecurityConfig;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -19,6 +22,7 @@ import java.util.List;
 @RequestMapping("/tarefas")
 @RequiredArgsConstructor
 @Tag(name = "Tarefas", description = "Cadastra tarefas de usuários")
+@SecurityRequirement(name = SecurityConfig.SECURITY_SCHEME)
 public class TarefasController {
 
     private final TarefasService tarefasService;
@@ -29,8 +33,8 @@ public class TarefasController {
             @ApiResponse(responseCode = "200", description = "Tarefa salva com sucesso"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<TarefasDTO> gravarTarefas(@RequestBody TarefasDTO dto,
-                                                    @RequestHeader("Authorization") String token) {
+    public ResponseEntity<TarefasDTOResponse> gravarTarefas(@RequestBody TarefasDTORequest dto,
+                                                            @RequestHeader(value = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefasService.gravarTarefa(token, dto));
     }
 
@@ -40,7 +44,7 @@ public class TarefasController {
             @ApiResponse(responseCode = "200", description = "Tarefas encontradas"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<List<TarefasDTO>> buscarTarefasPorEmail(@RequestHeader("Authorization") String token) {
+    public ResponseEntity<List<TarefasDTOResponse>> buscarTarefasPorEmail(@RequestHeader(value = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefasService.buscarTarefasPorEmail(token));
     }
 
@@ -50,10 +54,10 @@ public class TarefasController {
             @ApiResponse(responseCode = "200", description = "Tarefas encontradas"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<List<TarefasDTO>> buscarTarefasPorPeriodo(
+    public ResponseEntity<List<TarefasDTOResponse>> buscarTarefasPorPeriodo(
                                                                     @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicio,
                                                                     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFim,
-                                                                    @RequestHeader("Authorization") String token) {
+                                                                    @RequestHeader(value = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefasService.buscarTarefasPorPeriodo(dataInicio, dataFim, token));
     }
 
@@ -63,9 +67,9 @@ public class TarefasController {
             @ApiResponse(responseCode = "200", description = "Tarefas alteradas"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<TarefasDTO> updateTarefa(@RequestParam("id") String id,
-                                                   @RequestBody TarefasDTO dto,
-                                                   @RequestHeader("Authorization") String token) {
+    public ResponseEntity<TarefasDTOResponse> updateTarefa(@RequestParam("id") String id,
+                                                           @RequestBody TarefasDTORequest dto,
+                                                           @RequestHeader(value = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefasService.updateTarefa(id, dto, token));
     }
 
@@ -76,7 +80,7 @@ public class TarefasController {
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
     public ResponseEntity<Void> deletarTarefa(@RequestParam("id") String id,
-                                              @RequestHeader("Authorization") String token) {
+                                              @RequestHeader(value = "Authorization", required = false) String token) {
 
         tarefasService.deletarTarefa(id, token);
         return ResponseEntity.ok().build();
@@ -88,9 +92,9 @@ public class TarefasController {
             @ApiResponse(responseCode = "200", description = "Status da tarefa alterado"),
             @ApiResponse(responseCode = "500", description = "Erro de servidor")
     })
-    public ResponseEntity<TarefasDTO> alteraStatus(@RequestParam("id") String id,
-                                                   @RequestParam("status") StatusNotificacaoEnum statusNotificacaoEnum,
-                                                   @RequestHeader("Authorization") String token) {
+    public ResponseEntity<TarefasDTOResponse> alteraStatus(@RequestParam("id") String id,
+                                                           @RequestParam("status") StatusNotificacaoEnum statusNotificacaoEnum,
+                                                           @RequestHeader(value = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefasService.alteraStatus(id, statusNotificacaoEnum, token));
     }
 

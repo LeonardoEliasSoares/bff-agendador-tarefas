@@ -1,9 +1,13 @@
 package com.leonardosoares.bffagendadortarefas.infrastructure.client;
 
 
-import com.leonardosoares.bffagendadortarefas.business.dto.EnderecoDTO;
-import com.leonardosoares.bffagendadortarefas.business.dto.TelefoneDTO;
-import com.leonardosoares.bffagendadortarefas.business.dto.UsuarioDTO;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.EnderecoDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.LoginDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.TelefoneDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.in.UsuarioDTORequest;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.EnderecoDTOResponse;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.TelefoneDTOResponse;
+import com.leonardosoares.bffagendadortarefas.business.dto.out.UsuarioDTOResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,39 +15,39 @@ import org.springframework.web.bind.annotation.*;
 public interface UsuarioClient {
 
     @PostMapping
-    UsuarioDTO salvaUsuario(@RequestBody UsuarioDTO usuarioDTO);
+    UsuarioDTOResponse salvaUsuario(@RequestBody UsuarioDTORequest usuarioDTO);
 
     @PostMapping("/login")
-    public String login(@RequestBody UsuarioDTO usuarioDTO);
+    public String login(@RequestBody LoginDTORequest usuarioDTO);
 
     @GetMapping
-    UsuarioDTO buscaUsuarioPorEmail(@RequestParam("email") String email,
-                                    @RequestHeader("Authorization") String token);
+    UsuarioDTOResponse buscaUsuarioPorEmail(@RequestParam("email") String email,
+                                            @RequestHeader("Authorization") String token);
 
     @DeleteMapping("/{email}")
     void deletaUsuarioPorEmail(@PathVariable String email,
                                @RequestHeader("Authorization") String token);
 
     @PutMapping
-    UsuarioDTO atualizarDadosUsuario(@RequestBody UsuarioDTO usuarioDTO,
-                                     @RequestHeader("Authorization") String token);
+    UsuarioDTOResponse atualizarDadosUsuario(@RequestBody UsuarioDTORequest usuarioDTO,
+                                             @RequestHeader("Authorization") String token);
 
     @PutMapping("endereco")
-    EnderecoDTO atualizarDadosEndereco(@RequestBody EnderecoDTO enderecoDTO,
-                                       @RequestParam("id") Long idEndereco,
-                                       @RequestHeader("Authorization") String token);
+    EnderecoDTOResponse atualizarDadosEndereco(@RequestBody EnderecoDTORequest enderecoDTO,
+                                               @RequestParam("id") Long idEndereco,
+                                               @RequestHeader("Authorization") String token);
 
     @PutMapping("telefone")
-    TelefoneDTO atualizarDadosTelefone(@RequestBody TelefoneDTO telefoneDTO,
-                                       @RequestParam("id") Long idTelefone,
-                                       @RequestHeader("Authorization") String token);
+    TelefoneDTOResponse atualizarDadosTelefone(@RequestBody TelefoneDTORequest telefoneDTO,
+                                               @RequestParam("id") Long idTelefone,
+                                               @RequestHeader("Authorization") String token);
 
     @PostMapping("endereco")
-    EnderecoDTO adicionarEndereco(@RequestBody EnderecoDTO enderecoDTO,
-                                  @RequestHeader("Authorization") String token);
+    EnderecoDTOResponse adicionarEndereco(@RequestBody EnderecoDTORequest enderecoDTO,
+                                          @RequestHeader("Authorization") String token);
 
     @PostMapping("telefone")
-    TelefoneDTO adicionarTelefone(@RequestBody TelefoneDTO telefoneDTO,
-                                  @RequestHeader("Authorization") String token);
+    TelefoneDTOResponse adicionarTelefone(@RequestBody TelefoneDTORequest telefoneDTO,
+                                          @RequestHeader("Authorization") String token);
 
 }
